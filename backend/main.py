@@ -9,7 +9,7 @@ import uuid
 
 # table
 class Note(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+    id: str | None = Field(default=None, primary_key=True)
     note: str = Field(index=True, nullable=False)
 
 
@@ -59,7 +59,7 @@ def get_notes():
 
 
 @app.delete("/notes/")
-def delete_note(id: int): 
+def delete_note(id: str): 
     with Session(engine) as session: 
         note = select(Note).where(Note.id == id)
         result = session.exec(note)
@@ -71,7 +71,7 @@ def delete_note(id: int):
 
 
 @app.put("/notes/")
-def update_note(id: int, new_note: str):
+def update_note(id: str , new_note: str):
     with Session(engine) as session:
         note = select(Note).where(Note.id == id)
         result = session.exec(note)

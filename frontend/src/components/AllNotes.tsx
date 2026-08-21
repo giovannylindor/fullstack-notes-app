@@ -1,18 +1,11 @@
-import { useEffect, useState } from "react";
+import { type SetStateAction, type Dispatch } from "react";
 import axios from "axios";
-
-export interface Note {
-    id: number; 
-    note: string;
-};
+import type { Note } from "../App";
 
 
-export const AllNotes = () => {
-    const [notes, setNotes] = useState<Note[]>([]);
+export const AllNotes = ({ allNotes, setNotes }: {allNotes: Note[], setNotes: Dispatch<SetStateAction<Note[]>>}) => {
 
-
-    function Button({id}: {id: number}) {
-
+    function Button({id}: {id: string}) {
         const deleteNote = async () =>{
             const res = await axios.delete(`http://127.0.0.1:8000/notes?id=${id}`);
             const data = res.data;
@@ -20,7 +13,6 @@ export const AllNotes = () => {
         }
 
         const handleClick = () => {
-            console.log(id);
             deleteNote(); 
         }
         return(
@@ -30,26 +22,13 @@ export const AllNotes = () => {
         )
     }
 
-
-
-    useEffect(() => {
-        const fetchData = async () => {
-            const response = await axios.get('http://127.0.0.1:8000/notes');
-            const data = response.data; 
-            setNotes(data);
-        };
-
-        fetchData();
-    },[]);
-
-
     return (
         <>
             <h1 className="text-center">All Notes</h1>
-            { notes.map((note) => 
+            { allNotes.map((note) => 
             <>
             <div>
-                <p key={note.id} >{note.note}</p>
+                <p>{note.note}</p>
                 <Button id={note.id}/>
             </div>
             </>
