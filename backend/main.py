@@ -4,8 +4,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 # modules for DB
 from sqlmodel import Field, Session, SQLModel, create_engine, select
-# module for uuid
-import uuid 
 
 # table
 class Note(SQLModel, table=True):
@@ -80,3 +78,5 @@ def update_note(id: str , new_note: str):
         hero.note = new_note
         session.add(hero)
         session.commit() 
+        all_notes = session.exec(select(Note)).all()
+        return all_notes
