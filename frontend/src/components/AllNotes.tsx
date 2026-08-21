@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-interface Note {
+export interface Note {
     id: number; 
     note: string;
 };

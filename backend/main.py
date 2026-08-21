@@ -2,10 +2,10 @@ from fastapi import FastAPI
 # middleware for cors 
 # allows fe to communicate w/ be
 from fastapi.middleware.cors import CORSMiddleware
-
-
 # modules for DB
-from sqlmodel import Field, Session, SQLModel, create_engine, select, delete
+from sqlmodel import Field, Session, SQLModel, create_engine, select
+# module for uuid
+import uuid 
 
 # table
 class Note(SQLModel, table=True):
@@ -43,22 +43,22 @@ def on_startup():
 async def root():
     return {"message": "Hello!"}
 
-@app.post("/notes")
-def create_note(note: Note):
+@app.post("/notes/")
+def create_note( note: Note ):
     with Session(engine) as session: 
         session.add(note)
         session.commit()
         session.refresh(note)
         return note
 
-@app.get("/notes")
+@app.get("/notes/")
 def get_notes():
     with Session(engine) as session: 
         notes = session.exec(select(Note)).all()
         return notes
 
 
-@app.delete("/notes")
+@app.delete("/notes/")
 def delete_note(id: int): 
     with Session(engine) as session: 
         note = select(Note).where(Note.id == id)
@@ -70,7 +70,7 @@ def delete_note(id: int):
         return all_notes
 
 
-@app.put("/notes")
+@app.put("/notes/")
 def update_note(id: int, new_note: str):
     with Session(engine) as session:
         note = select(Note).where(Note.id == id)
