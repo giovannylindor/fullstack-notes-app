@@ -66,6 +66,8 @@ def delete_note(id: int):
         hero = result.one()
         session.delete(hero)
         session.commit()
+        all_notes = session.exec(select(Note)).all()
+        return all_notes
 
 
 @app.put("/notes")
